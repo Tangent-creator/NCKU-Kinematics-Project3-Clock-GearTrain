@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><title>專題作業三：手算過程</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Times New Roman", "KaiTi", "DFKai-SB", serif; font-size: 11.5pt; line-height: 1.7; color: #111827; }
+  h1 { font-size: 17pt; color: #0f2c59; border-bottom: 2px solid #0f2c59; padding-bottom: 5px; margin-top: 0; }
+  h2 { font-size: 13.5pt; color: #1d4ed8; margin-top: 16px; border-left: 4px solid #1d4ed8; padding-left: 8px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #0f172a; margin-top: 10px; }
+  p, li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #94a3b8; padding: 5px 7px; text-align: center; }
+  th { background: #eff6ff; color: #0f2c59; }
+  .math { font-family: "Cambria Math", "Times New Roman", "KaiTi", serif; font-size: 11.2pt; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.1; font-size: 0.92em; }
+  .frac .num { border-bottom: 1px solid #111827; padding: 0 3px 1px 3px; }
+  .frac .den { padding: 1px 3px 0 3px; }
+  .sqrt-bar { border-top: 1px solid #111827; padding: 0 2px; }
+  .cases-wrap { display: inline-flex; align-items: center; text-align: left; }
+  .cases-brace { font-size: 3.6em; font-weight: 100; line-height: 0.9; margin-right: 6px; }
+  .cases-body { line-height: 1.55; }
+  .math-block { font-family: "Cambria Math", "Times New Roman", "KaiTi", serif; font-size: 11.5pt; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 8px 12px; margin: 8px 0; text-align: center; page-break-inside: avoid; }
+  hr { border: none; border-top: 1px solid #cbd5e1; margin: 12px 0; }
+</style></head><body><h1>專題作業三：手算過程（手寫公式抄寫稿）</h1>
+<p><strong>主題四：同軸時鐘輪系（兩級 Type A 行星輪系，共用內齒環）</strong></p>
+<p>已知條件：<span class="math">m = 0.5 mm</span>、<span class="math">φ = 20°</span>、<span class="math">α = 1</span>、<span class="math">c<sup>*</sup> = 0.25</span>、<span class="math">n = 3</span>、<span class="math">ω<sub>in</sub> = 60 rpm</span>、<span class="math">D<sub>\max</sub> ≤ 40 mm</span>。</p>
+<p>選定齒數：</p>
+<ul>
+<li>第一級：<span class="math">N<sub>1a</sub> = 24, N<sub>3a</sub> = 24, N<sub>4a</sub> = 72</span></li>
+<li>第二級：<span class="math">N<sub>1b</sub> = 36, N<sub>3b</sub> = 18, N<sub>4b</sub> = 72</span></li>
+</ul>
+<hr/>
+<h2>一、齒數設計條件檢查（Part A.2）</h2>
+<h3>1. 不發生根切條件</h3>
+<div class="math-block">N<sub>\min</sub> = <span class="frac"><span class="num">2α</span><span class="den">sin<sup>2</sup> φ</span></span> = <span class="frac"><span class="num">2 × 1</span><span class="den">sin<sup>2</sup> 20°</span></span> = <span class="frac"><span class="num">2</span><span class="den">(0.3420)<sup>2</sup></span></span> = <span class="frac"><span class="num">2</span><span class="den">0.1170</span></span> = 17.10 ⇒ N ≥ 18</div>
+<ul>
+<li>所有齒輪 <span class="math">N ∈ \{18, 24, 36, 72\} ≥ 18</span> <span class="math">\Rightarrow</span> <strong>全數無根切（OK）</strong></li>
+</ul>
+<h3>2. 同心條件（<span class="math">N<sub>4</sub> = N<sub>1</sub> + 2N<sub>3</sub></span>）</h3>
+<ul>
+<li>第一級：<span class="math">24 + 2(24) = 72 = N<sub>4a</sub></span> <span class="math">\Rightarrow</span> <strong>OK</strong></li>
+<li>第二級：<span class="math">36 + 2(18) = 72 = N<sub>4b</sub></span> <span class="math">\Rightarrow</span> <strong>OK</strong></li>
+</ul>
+<h3>3. 裝配條件（<span class="math"><span class="frac"><span class="num">N<sub>1</sub> + N<sub>4</sub></span><span class="den">n</span></span> ∈ ℤ</span>）</h3>
+<ul>
+<li>第一級：<span class="math"><span class="frac"><span class="num">24 + 72</span><span class="den">3</span></span> = <span class="frac"><span class="num">96</span><span class="den">3</span></span> = 32</span>（整數）<span class="math">\Rightarrow</span> <strong>OK</strong></li>
+<li>第二級：<span class="math"><span class="frac"><span class="num">36 + 72</span><span class="den">3</span></span> = <span class="frac"><span class="num">108</span><span class="den">3</span></span> = 36</span>（整數）<span class="math">\Rightarrow</span> <strong>OK</strong></li>
+</ul>
+<h3>4. 相鄰行星輪不干涉條件（<span class="math">(N<sub>1</sub> + N<sub>3</sub>)sin(<span class="frac"><span class="num">π</span><span class="den">n</span></span>) > N<sub>3</sub> + 2</span>）</h3>
+<ul>
+<li>第一級：<span class="math">(24 + 24)sin 60° = 48 × 0.8660 = 41.57 > 24 + 2 = 26</span> <span class="math">\Rightarrow</span> <strong>OK</strong></li>
+<li>第二級：<span class="math">(36 + 18)sin 60° = 54 × 0.8660 = 46.77 > 18 + 2 = 20</span> <span class="math">\Rightarrow</span> <strong>OK</strong></li>
+</ul>
+<h3>5. 總減速比與外形限制</h3>
+<ul>
+<li><span class="math">R<sub>1</sub> = 1 + \frac{N<sub>4a</sub>}{N<sub>1a</sub>} = 1 + <span class="frac"><span class="num">72</span><span class="den">24</span></span> = 4</span></li>
+<li><span class="math">R<sub>2</sub> = 1 + \frac{N<sub>4b</sub>}{N<sub>1b</sub>} = 1 + <span class="frac"><span class="num">72</span><span class="den">36</span></span> = 3</span></li>
+<li><span class="math">R<sub>total</sub> = R<sub>1</sub> × R<sub>2</sub> = 4 × 3 = <b>12 : 1</b></span>（誤差 <span class="math">0\%</span>，同軸同向）<span class="math">\Rightarrow</span> <strong>OK</strong></li>
+<li>最大節圓直徑：<span class="math">D<sub>4</sub> = m N<sub>4</sub> = 0.5 × 72 = 36.0 mm ≤ 40 mm</span> <span class="math">\Rightarrow</span> <strong>OK</strong></li>
+</ul>
+<hr/>
+<h2>二、齒輪幾何尺寸與中心距（Part A.3）</h2>
+<p>公式（<span class="math">cos 20° = 0.9397</span>）：</p>
+<ul>
+<li>節圓：<span class="math">D = mN</span></li>
+<li>基圓：<span class="math">D<sub>b</sub> = Dcos 20°</span></li>
+<li>外齒輪：<span class="math">D<sub>a</sub> = (N+2)m</span>，<span class="math">D<sub>f</sub> = (N-2.5)m</span></li>
+<li>內齒輪：<span class="math">D<sub>a</sub> = (N-2)m</span>，<span class="math">D<sub>f</sub> = (N+2.5)m</span></li>
+</ul>
+<p>代入計算：</p>
+<ol>
+<li><strong><span class="math">N<sub>1a</sub> = N<sub>3a</sub> = 24</span>（外齒）</strong>：</li>
+</ol>
+<p><span class="math">D = 12.0 mm</span>、<span class="math">D<sub>b</sub> = 11.276 mm</span>、<span class="math">D<sub>a</sub> = 13.0 mm</span>、<span class="math">D<sub>f</sub> = 10.75 mm</span></p>
+<ol>
+<li><strong><span class="math">N<sub>1b</sub> = 36</span>（外齒）</strong>：</li>
+</ol>
+<p><span class="math">D = 18.0 mm</span>、<span class="math">D<sub>b</sub> = 16.915 mm</span>、<span class="math">D<sub>a</sub> = 19.0 mm</span>、<span class="math">D<sub>f</sub> = 16.75 mm</span></p>
+<ol>
+<li><strong><span class="math">N<sub>3b</sub> = 18</span>（外齒，自繪）</strong>：</li>
+</ol>
+<p><span class="math">D = 9.0 mm</span>、<span class="math">D<sub>b</sub> = 8.457 mm</span>、<span class="math">D<sub>a</sub> = 10.0 mm</span>、<span class="math">D<sub>f</sub> = 7.75 mm</span></p>
+<ol>
+<li><strong><span class="math">N<sub>4</sub> = 72</span>（內齒環）</strong>：</li>
+</ol>
+<p><span class="math">D = 36.0 mm</span>、<span class="math">D<sub>b</sub> = 33.829 mm</span>、<span class="math">D<sub>a</sub> = 35.0 mm</span>、<span class="math">D<sub>f</sub> = 37.25 mm</span></p>
+<p>中心距：</p>
+<ul>
+<li><span class="math">C<sub>1</sub> = \frac{m(N<sub>1a</sub> + N<sub>3a</sub>)}{2} = <span class="frac"><span class="num">0.5(24 + 24)</span><span class="den">2</span></span> = \mathbf{12.0 mm}</span></li>
+<li><span class="math">C<sub>2</sub> = \frac{m(N<sub>1b</sub> + N<sub>3b</sub>)}{2} = <span class="frac"><span class="num">0.5(36 + 18)</span><span class="den">2</span></span> = \mathbf{13.5 mm}</span></li>
+</ul>
+<hr/>
+<h2>三、外嵌合接觸比計算（Part A.4）</h2>
+<p>基節：</p>
+<div class="math-block">p<sub>b</sub> = π m cosφ = π × 0.5 × cos 20° = 1.4761 mm</div>
+<p>接觸比公式：</p>
+<div class="math-block">CR = \frac{\sqrt{r<sub>a1</sub><sup>2</sup> - r<sub>b1</sub><sup>2</sup>} + \sqrt{r<sub>a2</sub><sup>2</sup> - r<sub>b2</sub><sup>2</sup>} - Csinφ}{p<sub>b</sub>}</div>
+<ol>
+<li><strong>第一級外嵌合（<span class="math">1a--3a</span>，<span class="math">24--24</span>）</strong>：</li>
+</ol>
+<ul>
+<li><span class="math">r<sub>a1</sub> = r<sub>a2</sub> = 6.5 mm</span>，<span class="math">r<sub>b1</sub> = r<sub>b2</sub> = 5.6382 mm</span>，<span class="math">C<sub>1</sub> = 12.0 mm</span></li>
+</ul>
+<div class="math-block">CR<sub>1a-3a</sub> = \frac{2√<span class="sqrt-bar">6.5<sup>2</sup> - 5.6382<sup>2</sup></span> - 12.0sin 20°}{1.4761} = <span class="frac"><span class="num">2(3.2344) - 4.1042</span><span class="den">1.4761</span></span> = <span class="frac"><span class="num">2.3645</span><span class="den">1.4761</span></span> = <b>1.602</b> ≥ 1.2 (OK)</div>
+<ol>
+<li><strong>第二級外嵌合（<span class="math">1b--3b</span>，<span class="math">36--18</span>）</strong>：</li>
+</ol>
+<ul>
+<li><span class="math">r<sub>a1b</sub> = 9.5 mm</span>，<span class="math">r<sub>b1b</sub> = 8.4572 mm</span>；<span class="math">r<sub>a3b</sub> = 5.0 mm</span>，<span class="math">r<sub>b3b</sub> = 4.2286 mm</span>；<span class="math">C<sub>2</sub> = 13.5 mm</span></li>
+</ul>
+<div class="math-block">CR<sub>1b-3b</sub> = \frac{√<span class="sqrt-bar">9.5<sup>2</sup> - 8.4572<sup>2</sup></span> + √<span class="sqrt-bar">5.0<sup>2</sup> - 4.2286<sup>2</sup></span> - 13.5sin 20°}{1.4761} = <span class="frac"><span class="num">4.3272 + 2.6681 - 4.6173</span><span class="den">1.4761</span></span> = <span class="frac"><span class="num">2.3781</span><span class="den">1.4761</span></span> = <b>1.611</b> ≥ 1.2 (OK)</div>
+<hr/>
+<h2>四、列表法 <span class="math">(x, y)</span> 與 <span class="math">2k = 4</span> 條聯立方程式（Part A.5）</h2>
+<h3>第一級列表</h3>
+<table><thead><tr>
+<th style="text-align:left">步驟</th>
+<th style="text-align:center"><span class="math">C<sub>a</sub></span></th>
+<th style="text-align:center"><span class="math">1a</span></th>
+<th style="text-align:center"><span class="math">3a</span></th>
+<th style="text-align:center"><span class="math">4a</span></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">全體轉 <span class="math">+x<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>1</sub></span></td>
+</tr>
+<tr>
+<td style="text-align:left">固定 <span class="math">C<sub>a</sub></span>，<span class="math">1a</span> 轉 <span class="math">+y<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">0</span></td>
+<td style="text-align:center"><span class="math">+y<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">-<span class="frac"><span class="num">24</span><span class="den">24</span></span>y<sub>1</sub> = -y<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">-<span class="frac"><span class="num">24</span><span class="den">72</span></span>y<sub>1</sub> = -<span class="frac"><span class="num">1</span><span class="den">3</span></span>y<sub>1</sub></span></td>
+</tr>
+<tr>
+<td style="text-align:left">合計 <span class="math">ω</span></td>
+<td style="text-align:center"><span class="math">x<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>1</sub> + y<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>1</sub> - y<sub>1</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>1</sub> - <span class="frac"><span class="num">1</span><span class="den">3</span></span>y<sub>1</sub></span></td>
+</tr>
+</tbody></table>
+<h3>第二級列表</h3>
+<table><thead><tr>
+<th style="text-align:left">步驟</th>
+<th style="text-align:center"><span class="math">C<sub>b</sub></span></th>
+<th style="text-align:center"><span class="math">1b</span></th>
+<th style="text-align:center"><span class="math">3b</span></th>
+<th style="text-align:center"><span class="math">4b</span></th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">全體轉 <span class="math">+x<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">+x<sub>2</sub></span></td>
+</tr>
+<tr>
+<td style="text-align:left">固定 <span class="math">C<sub>b</sub></span>，<span class="math">1b</span> 轉 <span class="math">+y<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">0</span></td>
+<td style="text-align:center"><span class="math">+y<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">-<span class="frac"><span class="num">36</span><span class="den">18</span></span>y<sub>2</sub> = -2y<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">-<span class="frac"><span class="num">36</span><span class="den">72</span></span>y<sub>2</sub> = -<span class="frac"><span class="num">1</span><span class="den">2</span></span>y<sub>2</sub></span></td>
+</tr>
+<tr>
+<td style="text-align:left">合計 <span class="math">ω</span></td>
+<td style="text-align:center"><span class="math">x<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>2</sub> + y<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>2</sub> - 2y<sub>2</sub></span></td>
+<td style="text-align:center"><span class="math">x<sub>2</sub> - <span class="frac"><span class="num">1</span><span class="den">2</span></span>y<sub>2</sub></span></td>
+</tr>
+</tbody></table>
+<h3>列聯立方程式並求解（<span class="math">2k = 4</span>）</h3>
+<div class="math-block"><span class="cases-wrap"><span class="cases-brace">{</span><span class="cases-body">(1) ω<sub>1a</sub> = x<sub>1</sub> + y<sub>1</sub> = 60<br>(2) ω<sub>4a</sub> = x<sub>1</sub> - <span class="frac"><span class="num">1</span><span class="den">3</span></span>y<sub>1</sub> = 0<br>(3) ω<sub>1b</sub> = x<sub>2</sub> + y<sub>2</sub> = ω<sub>Ca</sub> = x<sub>1</sub><br>(4) ω<sub>4b</sub> = x<sub>2</sub> - <span class="frac"><span class="num">1</span><span class="den">2</span></span>y<sub>2</sub> = 0</span></span></div>
+<ul>
+<li>由 <span class="math">(2)</span>：<span class="math">x<sub>1</sub> = <span class="frac"><span class="num">1</span><span class="den">3</span></span>y<sub>1</sub></span>，代入 <span class="math">(1)</span>：<span class="math"><span class="frac"><span class="num">4</span><span class="den">3</span></span>y<sub>1</sub> = 60 ⇒ \mathbf{y<sub>1</sub> = 45 rpm}, \mathbf{x<sub>1</sub> = 15 rpm}</span></li>
+<li>由 <span class="math">(4)</span>：<span class="math">x<sub>2</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span>y<sub>2</sub></span>，代入 <span class="math">(3)</span>：<span class="math"><span class="frac"><span class="num">3</span><span class="den">2</span></span>y<sub>2</sub> = 15 ⇒ \mathbf{y<sub>2</sub> = 10 rpm}, \mathbf{x<sub>2</sub> = 5 rpm}</span></li>
+</ul>
+<h3>各構件轉速結果</h3>
+<ul>
+<li><span class="math">ω<sub>1a</sub> = +60 rpm = +360°/s</span></li>
+<li><span class="math">ω<sub>Ca</sub> = ω<sub>1b</sub> = +15 rpm = +90°/s</span></li>
+<li><span class="math">ω<sub>3a</sub> = 15 - 45 = \mathbf{-30 rpm} = -180°/s</span>；相對行星架 <span class="math">ω<sub>3a/Ca</sub> = -45 rpm</span></li>
+<li><span class="math">ω<sub>Cb</sub> = \mathbf{+5 rpm} = +30°/s</span>（時針輸出，同向 <span class="math">12:1</span>）</li>
+<li><span class="math">ω<sub>3b</sub> = 5 - 2(10) = \mathbf{-15 rpm} = -90°/s</span>；相對行星架 <span class="math">ω<sub>3b/Cb</sub> = -20 rpm</span></li>
+<li>檢驗 <span class="math">t = 3 s</span>：分針 <span class="math">θ<sub>\min</sub> = 360 × 3 = 1080°</span>（3 圈），時針 <span class="math">θ<sub>hr</sub> = 30 × 3 = <b>90°</b></span>（3:00）</li>
+</ul>
+<hr/>
+<h2>五、漸開線齒形參數推導（Part B，<span class="math">N<sub>3b</sub> = 18</span>）</h2>
+<ol>
+<li><strong>參數 <span class="math">t</span> 上限 <span class="math">t<sub>\max</sub></span></strong>：</li>
+</ol>
+<div class="math-block">x(t) = r<sub>b</sub>(cos t + tsin t),&nbsp;&nbsp; y(t) = r<sub>b</sub>(sin t - tcos t)</div>
+<div class="math-block">r(t)<sup>2</sup> = x(t)<sup>2</sup> + y(t)<sup>2</sup> = r<sub>b</sub><sup>2</sup>(1 + t<sup>2</sup>) = r<sub>a</sub><sup>2</sup></div>
+<div class="math-block">t<sub>\max</sub> = √<span class="sqrt-bar">(<span class="frac"><span class="num">r<sub>a</sub></span><span class="den">r<sub>b</sub></span></span>)<sup>2</sup> - 1</span> = √<span class="sqrt-bar">(<span class="frac"><span class="num">5.0000</span><span class="den">4.2286</span></span>)<sup>2</sup> - 1</span> = \mathbf{0.6310 rad} (36.15°)</div>
+<ol>
+<li><strong>由節圓齒厚決定齒形半對稱角 <span class="math">β<sub>sym</sub></span></strong>：</li>
+</ol>
+<ul>
+<li>節圓齒厚 <span class="math">s<sub>p</sub> = <span class="frac"><span class="num">π m</span><span class="den">2</span></span> = 0.7854 mm</span>，對應半圓心角 <span class="math"><span class="frac"><span class="num">ψ<sub>p</sub></span><span class="den">2</span></span> = <span class="frac"><span class="num">π</span><span class="den">2N</span></span> = <span class="frac"><span class="num">π</span><span class="den">36</span></span> = 5.000°</span></li>
+<li>漸開線函數 <span class="math">inv(20°) = tan 20° - <span class="frac"><span class="num">20π</span><span class="den">180</span></span> = 0.36397 - 0.34907 = 0.01490 rad = 0.854°</span></li>
+<li>半對稱角：<span class="math">β<sub>sym</sub> = <span class="frac"><span class="num">π</span><span class="den">2N</span></span> + inv(20°) = 5.000° + 0.854° = <b>5.854°</b></span></li>
+</ul>
+<ol>
+<li><strong>齒根圓與基圓位置判斷</strong>：</li>
+</ol>
+<ul>
+<li><span class="math">r<sub>f</sub> = 3.8750 mm < r<sub>b</sub> = 4.2286 mm</span> <span class="math">⇒</span> <strong>齒根圓在基圓內部</strong>，基圓內以徑向直線段＋齒根圓角 <span class="math">R = 0.38m = 0.19 mm</span> 銜接。</li>
+</ul></body></html>

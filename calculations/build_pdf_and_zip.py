@@ -23,13 +23,17 @@ ZIP_PATH = os.path.join(BASE_DIR, "主題四_同軸時鐘輪系.zip")
 
 
 def latex_to_html_math(s):
-    """將常見 LaTeX 數學語法轉為乾淨離線 HTML/Unicode 數學排版，避免無網路時顯示原始碼"""
-    # 處理 \frac{a}{b}
-    for _ in range(4):
-        s = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1) / (\2)", s)
+    """將 LaTeX 語法轉為真分式 (stacked fraction) 與乾淨 HTML/Unicode 數學排版"""
+    # 處理 \frac{a}{b} -> 真上下分式
+    for _ in range(5):
+        s = re.sub(
+            r"\\frac\{([^{}]+)\}\{([^{}]+)\}",
+            r'<span class="frac"><span class="num">\1</span><span class="den">\2</span></span>',
+            s,
+        )
     # 處理 \sqrt{...}
     for _ in range(3):
-        s = re.sub(r"\\sqrt\{([^{}]+)\}", r"√(\1)", s)
+        s = re.sub(r"\\sqrt\{([^{}]+)\}", r'√<span class="sqrt-bar">\1</span>', s)
     # 處理 \mathbf{...}, \text{...}, \texttt{...}
     s = re.sub(r"\\mathbf\{([^{}]+)\}", r"<b>\1</b>", s)
     s = re.sub(r"\\text\{([^{}]+)\}", r"\1", s)
@@ -37,8 +41,9 @@ def latex_to_html_math(s):
     s = re.sub(r"\\mathbb\{Z\}", "ℤ", s)
     # 處理 \begin{cases}...\end{cases}
     if r"\begin{cases}" in s:
-        s = s.replace(r"\begin{cases}", "").replace(r"\end{cases}", "")
-        s = s.replace(r"\\", "<br>")
+        inner = s.replace(r"\begin{cases}", "").replace(r"\end{cases}", "")
+        rows = [r.strip() for r in inner.split(r"\\") if r.strip()]
+        s = '<span class="cases-wrap"><span class="cases-brace">{</span><span class="cases-body">' + "<br>".join(rows) + "</span></span>"
     # 符號替換
     reps = [
         (r"\left(", "("), (r"\right)", ")"),
@@ -246,28 +251,35 @@ def build_pdf():
 <style>
   @page {{ size: A4; margin: 16mm 15mm 16mm 15mm; }}
   body {{
-    font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.55;
+    font-family: "Times New Roman", "KaiTi", "DFKai-SB", serif;
+    font-size: 11pt;
+    line-height: 1.6;
     color: #1f2937;
     max-width: 100%;
   }}
   h1 {{ font-size: 18pt; color: #0f2c59; border-bottom: 2.5px solid #0f2c59; padding-bottom: 6px; margin-top: 0; }}
   h2 {{ font-size: 14pt; color: #1d4ed8; margin-top: 18px; border-left: 4px solid #1d4ed8; padding-left: 8px; page-break-after: avoid; }}
   h2.part-title {{ page-break-before: auto; margin-top: 22px; }}
-  h3 {{ font-size: 11.5pt; color: #0f172a; margin-top: 14px; page-break-after: avoid; }}
-  h4 {{ font-size: 10.5pt; color: #334155; margin-top: 10px; }}
+  h3 {{ font-size: 12pt; color: #0f172a; margin-top: 14px; page-break-after: avoid; }}
+  h4 {{ font-size: 11pt; color: #334155; margin-top: 10px; }}
   p, li {{ margin: 4px 0; }}
-  table {{ width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 9.2pt; page-break-inside: avoid; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 9.5pt; page-break-inside: avoid; }}
   th, td {{ border: 1px solid #cbd5e1; padding: 5px 7px; }}
   th {{ background: #eff6ff; color: #0f2c59; font-weight: bold; }}
   tr:nth-child(even) td {{ background: #f8fafc; }}
-  blockquote {{ background: #f1f5f9; border-left: 3.5px solid #64748b; margin: 8px 0; padding: 6px 10px; font-size: 9.5pt; color: #334155; }}
-  code {{ font-family: Consolas, monospace; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9.2pt; }}
-  .math {{ font-family: "Cambria Math", "Times New Roman", serif; font-size: 10.5pt; }}
+  blockquote {{ background: #f1f5f9; border-left: 3.5px solid #64748b; margin: 8px 0; padding: 6px 10px; font-size: 9.8pt; color: #334155; }}
+  code {{ font-family: "Times New Roman", Consolas, monospace; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 9.5pt; }}
+  .math {{ font-family: "Cambria Math", "Times New Roman", "KaiTi", serif; font-size: 10.8pt; }}
+  .frac {{ display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.1; font-size: 0.92em; }}
+  .frac .num {{ border-bottom: 1px solid #1f2937; padding: 0 3px 1px 3px; }}
+  .frac .den {{ padding: 1px 3px 0 3px; }}
+  .sqrt-bar {{ border-top: 1px solid #1f2937; padding: 0 2px; }}
+  .cases-wrap {{ display: inline-flex; align-items: center; text-align: left; }}
+  .cases-brace {{ font-size: 3.6em; font-weight: 100; line-height: 0.9; margin-right: 6px; }}
+  .cases-body {{ line-height: 1.5; }}
   .math-block {{
-    font-family: "Cambria Math", "Times New Roman", serif;
-    font-size: 10.8pt;
+    font-family: "Cambria Math", "Times New Roman", "KaiTi", serif;
+    font-size: 11pt;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 5px;
@@ -307,18 +319,21 @@ def build_pdf():
 def build_zip():
     print(f"\n正在打包繳交壓縮檔: {ZIP_PATH}")
     with zipfile.ZipFile(ZIP_PATH, "w", zipfile.ZIP_DEFLATED) as zf:
-        # 1. 書面報告 PDF
+        # 1. 書面報告 PDF 與 DOCX
         zf.write(PDF_PATH, os.path.basename(PDF_PATH))
+        docx_path = os.path.join(BASE_DIR, "專題作業三_書面報告_主題四同軸時鐘輪系.docx")
+        if os.path.exists(docx_path):
+            zf.write(docx_path, os.path.basename(docx_path))
         # 2. 運動動畫 MP4
         zf.write(MP4_PATH, os.path.basename(MP4_PATH))
-        # 3. SolidWorks 檔案 (模擬 Pack and Go 結構：所有零件、組合件與方程式檔在同一資料夾以便直接開啟)
+        # 3. SolidWorks 檔案 (嚴格過濾 ~$ 暫存鎖定檔)
         parts_dir = os.path.join(BASE_DIR, "solidworks", "parts")
         for fn in sorted(os.listdir(parts_dir)):
-            if fn.upper().endswith(".SLDPRT"):
+            if fn.upper().endswith(".SLDPRT") and not fn.startswith("~$"):
                 zf.write(os.path.join(parts_dir, fn), f"SolidWorks_PackAndGo/{fn}")
         asm_dir = os.path.join(BASE_DIR, "solidworks", "assembly")
         for fn in sorted(os.listdir(asm_dir)):
-            if fn.upper().endswith(".SLDASM"):
+            if fn.upper().endswith(".SLDASM") and not fn.startswith("~$"):
                 zf.write(os.path.join(asm_dir, fn), f"SolidWorks_PackAndGo/{fn}")
         eq_file = os.path.join(BASE_DIR, "solidworks", "equations_N18_planet2.txt")
         if os.path.exists(eq_file):
