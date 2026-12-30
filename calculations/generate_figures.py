@@ -18,9 +18,9 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def draw_kinematic_schematic():
-    fig, ax = plt.subplots(figsize=(9.5, 4.6), dpi=160)
-    ax.set_xlim(-0.5, 10.5)
-    ax.set_ylim(-3.2, 3.3)
+    fig, ax = plt.subplots(figsize=(9.5, 4.8), dpi=160)
+    ax.set_xlim(-0.5, 10.6)
+    ax.set_ylim(-3.35, 3.45)
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -35,36 +35,36 @@ def draw_kinematic_schematic():
     # 輸入軸與 1a
     ax.plot([0.3, 9.4], [0, 0], color="#c0392b", lw=2.4)
     gear(2.2, -0.75, 0.75)
-    ax.text(2.2, -0.95, "1a (N=24)\n太陽輪", ha="center", va="top", fontsize=9)
-    ax.text(0.8, 0.25, "輸入：分針軸\n(60 rpm)", ha="center", va="bottom", fontsize=9, color="#c0392b", fontweight="bold")
+    ax.text(1.92, -0.55, "1a (N=24)\n太陽輪", ha="right", va="center", fontsize=9)
+    ax.text(0.85, 0.30, "輸入：分針軸\n(60 rpm)", ha="center", va="bottom", fontsize=9, color="#c0392b", fontweight="bold")
     ax.annotate("", xy=(9.4, 1.1), xytext=(9.4, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.0))
-    ax.text(9.55, 0.9, "分針", fontsize=9, color="#c0392b", fontweight="bold")
+    ax.text(9.58, 0.92, "分針", fontsize=9, color="#c0392b", fontweight="bold")
 
     # 第一級行星輪 3a
     gear(2.2, 0.75, 2.25)
     gear(2.2, -2.25, -0.75)
-    ax.text(2.2, 2.38, "3a (N=24)", ha="center", va="bottom", fontsize=9)
+    ax.text(2.42, 1.88, "3a (N=24)", ha="left", va="center", fontsize=9)
 
     # 第一級行星架 Ca -> 第二級太陽輪 1b
     ax.plot([2.2, 3.8, 3.8, 2.2], [1.5, 1.5, -1.5, -1.5], color="#2980b9", lw=1.8)
     ax.plot([3.8, 5.4], [0.2, 0.2], color="#2980b9", lw=2.0)
     ax.plot([3.8, 5.4], [-0.2, -0.2], color="#2980b9", lw=2.0)
-    ax.text(4.6, 0.35, "Ca = 1b", ha="center", va="bottom", fontsize=9, color="#2980b9")
+    ax.text(4.6, 0.36, "Ca = 1b", ha="center", va="bottom", fontsize=9, color="#2980b9")
     gear(5.4, -1.12, 1.12)
-    ax.text(5.4, -1.3, "1b (N=36)\n太陽輪", ha="center", va="top", fontsize=9)
+    ax.text(5.12, -0.75, "1b (N=36)\n太陽輪", ha="right", va="center", fontsize=9)
 
     # 第二級行星輪 3b
     gear(5.4, 1.12, 2.25)
     gear(5.4, -2.25, -1.12)
-    ax.text(5.4, 2.38, "3b (N=18)", ha="center", va="bottom", fontsize=9)
+    ax.text(5.15, 1.88, "3b (N=18)", ha="right", va="center", fontsize=9)
 
     # 第二級行星架 Cb -> 時針管
     ax.plot([5.4, 7.0, 7.0, 5.4], [1.68, 1.68, -1.68, -1.68], color="#27ae60", lw=1.8)
     ax.plot([7.0, 8.7], [0.22, 0.22], color="#27ae60", lw=2.2)
     ax.plot([7.0, 8.7], [-0.22, -0.22], color="#27ae60", lw=2.2)
-    ax.text(7.85, -0.42, "輸出：時針管 Cb\n(5 rpm)", ha="center", va="top", fontsize=9, color="#27ae60", fontweight="bold")
+    ax.text(7.85, -0.45, "輸出：時針管 Cb\n(5 rpm)", ha="center", va="top", fontsize=9, color="#27ae60", fontweight="bold")
     ax.annotate("", xy=(8.7, 0.85), xytext=(8.7, 0.22), arrowprops=dict(arrowstyle="->", color="#27ae60", lw=2.2))
-    ax.text(8.3, 0.9, "時針", fontsize=9, color="#27ae60", fontweight="bold")
+    ax.text(8.52, 0.88, "時針", ha="right", va="center", fontsize=9, color="#27ae60", fontweight="bold")
 
     # 固定內齒環 4
     for sgn in [1, -1]:
@@ -74,10 +74,10 @@ def draw_kinematic_schematic():
         ax.plot([6.0, 6.0], [sgn * 2.25, sgn * 2.55], color="#333333", lw=2.0)
         for gx in np.linspace(1.8, 5.8, 10):
             ax.plot([gx, gx + 0.15], [sgn * 2.55, sgn * 2.75], color="#333333", lw=1.0)
-    ax.text(3.8, 2.85, "固定內齒環 4 (N=72, 固定)", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    ax.text(3.8, 2.90, "固定內齒環 4 (N=72, 固定)", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
 
-    ax.text(2.2, -2.95, "第一級 Type A (4:1)", ha="center", fontsize=9.5)
-    ax.text(5.4, -2.95, "第二級 Type A (3:1)", ha="center", fontsize=9.5)
+    ax.text(2.2, -2.92, "第一級 Type A (4:1)", ha="center", va="top", fontsize=9.5)
+    ax.text(5.4, -2.92, "第二級 Type A (3:1)", ha="center", va="top", fontsize=9.5)
 
     plt.title("兩級 Type A 行星輪系簡圖（總減速比 12:1）", fontsize=11.5, fontweight="bold")
     plt.tight_layout()

@@ -919,10 +919,9 @@ def build_docx():
             set_table_borders(tbl)
             apply_smart_table_layout(tbl, headers, rows_data)
 
-            # Header row
+            # Header row (無填色純白底)
             for col_idx, h in enumerate(headers):
                 cell = tbl.rows[0].cells[col_idx]
-                set_cell_shading(cell, "F5F5F5")
                 p = cell.paragraphs[0]
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.space_before = Pt(2)
