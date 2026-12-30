@@ -882,7 +882,11 @@ def build_docx():
                 r_img = p_img.add_run()
                 set_run_font(r_img, size_pt=10.0)
                 base_fn = os.path.basename(full).lower()
-                if "fig2_" in base_fn:
+                if base_fn.startswith("hw_2_"):
+                    img_w = Inches(5.8)
+                elif base_fn.startswith("hw_"):
+                    img_w = Inches(6.0)
+                elif "fig2_" in base_fn:
                     img_w = Inches(4.0)
                 elif "fig1_" in base_fn:
                     img_w = Inches(4.6)
